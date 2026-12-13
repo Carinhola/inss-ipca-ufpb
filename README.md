@@ -4,61 +4,72 @@ Trabalho da disciplina Manipulação de Dados Atuariais e Financeiros, do curso 
 
 Autoras: Maria Letícia Leal de Oliveira, Ana Caroline da Silva Nascimento, Maria Luísa Pereira da Silva e Suenia Marques da Silva.
 
-## O que o projeto faz
+## Sobre o projeto
 
-O projeto analisa os benefícios emitidos pelo INSS na competência de julho de 2026 e usa a série do IPCA para avaliar o reajuste do salário mínimo (R$ 1.621,00 em 2026). O trabalho tem três etapas:
+O projeto analisa os benefícios emitidos pelo INSS na competência de julho de 2026 (42.303.692 registros) e usa o IPCA para avaliar o reajuste do salário mínimo, que passou de R$ 1.518,00 para R$ 1.621,00. O trabalho foi feito em três etapas:
 
-1. Análise dos 100 primeiros registros válidos da base do INSS.
-2. Análise dos 42.303.692 registros da competência, com indicadores gerais e por sexo, clientela, UF e espécie de benefício, além de um registro de qualidade da base.
-3. Análise exploratória com uma amostra aleatória de 211.518 registros (0,5% da base, semente 42), gráficos e o cálculo do ganho real do salário mínimo.
+1. Análise dos 100 primeiros registros válidos da base.
+2. Análise da base completa, com indicadores gerais e por sexo, clientela, UF e espécie, e um registro de qualidade dos dados.
+3. Análise exploratória com uma amostra aleatória de 211.518 registros (0,5% da base, semente 42), sete figuras e o cálculo do ganho real do salário mínimo.
 
 ## Principais resultados
 
 - 74,81% dos benefícios estão em até um salário mínimo. A média é de R$ 1.885,06 e a mediana estimada, de R$ 1.621,41.
-- O IPCA acumulado em 2025 foi de 4,26%. O salário mínimo subiu 6,79% (de R$ 1.518,00 para R$ 1.621,00), o que dá um ganho real de 2,42%.
+- O IPCA acumulado em 2025 foi de 4,26% e o salário mínimo subiu 6,79%. O ganho real foi de 2,42%.
 - Na clientela rural, 99,05% dos créditos estão em até um salário mínimo. Na urbana, são 66,65%.
 
-## Arquivos
+## Estrutura do repositório
 
-| Arquivo | Conteúdo |
+| Arquivo | Para que serve |
 | --- | --- |
-| `analise_inss_etapa2.py` | Lê o CSV bruto do INSS em blocos e gera os indicadores e o registro de qualidade da etapa 2 |
-| `analise_final.py` | Gera os gráficos e os cálculos da etapa 3 a partir dos indicadores, da amostra e do IPCA |
-| `indicadores_*.csv` | Indicadores gerais e por sexo, clientela, UF e espécie |
-| `registro_qualidade.csv` | Contagem de linhas lidas, valores ausentes e linhas repetidas |
+| `baixar_inss.py` | Baixa e descompacta o arquivo de benefícios emitidos de julho de 2026 na pasta `dados_originais` |
+| `coletar_ipca.py` | Coleta o IPCA mensal na API do Banco Central e grava `dados_originais/ipca_bcb.csv` |
+| `analise_inss_etapa2.py` | Lê o CSV do INSS e grava na pasta `resultados` os indicadores, o registro de qualidade e a amostra aleatória |
+| `analise_final.py` | Gera as sete figuras da etapa 3 e calcula o ganho real do salário mínimo |
+| `requirements.txt` | Bibliotecas necessárias |
 | `amostra_aleatoria.csv` | Amostra aleatória de 0,5% dos registros |
+| `indicadores_*.csv` | Indicadores gerais e por sexo, clientela, UF e espécie |
+| `registro_qualidade.csv` | Linhas lidas, valores ausentes e linhas repetidas |
 | `ipca_bcb.csv` | IPCA mensal de janeiro de 2023 a setembro de 2026 |
+| `analise_inss.py`, `grafico_*.py`, `inspecionar_inss.py`, `localizar_inss.py`, `verificar_formato.py`, `volume_inss.py` | Scripts da primeira etapa e de apoio |
 
-## Dados
+O CSV bruto do INSS tem 7,8 GB e não está no repositório.
 
-- Benefícios emitidos, competência de julho de 2026: página de dados abertos do INSS, https://www.gov.br/inss/pt-br/acesso-a-informacao/dados-abertos/dados-abertos. Os conjuntos também estão no Portal Brasileiro de Dados Abertos: https://dados.gov.br/dados/organizacoes/visualizar/instituto-nacional-do-seguro-social. Coleta em 20 de outubro de 2026.
-- IPCA mensal: série 433 do Sistema Gerenciador de Séries Temporais do Banco Central, https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json. Coleta em 20 de outubro de 2026.
+## Como reproduzir
 
-O CSV bruto do INSS tem 7,8 GB e não está neste repositório.
-
-## Como executar
-
-O código usa Python 3 com pandas, NumPy e Matplotlib:
+Instale as bibliotecas (Python 3):
 
 ```
-pip install pandas numpy matplotlib
+pip install -r requirements.txt
 ```
 
-Para refazer os gráficos e o cálculo do ganho real, basta rodar o script da etapa 3, porque os arquivos de indicadores, a amostra e o IPCA estão no repositório:
+Para refazer as figuras da etapa 3 sem baixar os 7,8 GB, mantenha na mesma pasta do `analise_final.py` os arquivos `amostra_aleatoria.csv`, `indicadores_uf.csv`, `indicadores_especie.csv` e `ipca_bcb.csv`, que já estão no repositório, e rode:
 
 ```
 python analise_final.py
 ```
 
-Para refazer os indicadores da etapa 2, baixe o CSV bruto na página do INSS, ajuste o caminho do arquivo no início do script e rode:
+As figuras são gravadas na pasta `figuras` e o cálculo do ganho real, em `figuras/ganho_real.txt`.
+
+Para refazer tudo desde os dados brutos, rode os scripts nesta ordem:
 
 ```
+python baixar_inss.py
+python coletar_ipca.py
 python analise_inss_etapa2.py
+python analise_final.py
 ```
+
+Os dois primeiros gravam em `dados_originais` e o terceiro, em `resultados`. Antes do último, copie para a pasta do `analise_final.py` os arquivos `ipca_bcb.csv`, `amostra_aleatoria.csv`, `indicadores_uf.csv` e `indicadores_especie.csv`. O `coletar_ipca.py` busca a série até a data da execução, então uma coleta feita depois de setembro de 2026 terá meses a mais do que o relatório usa.
+
+## Fontes dos dados
+
+- Benefícios emitidos, competência de julho de 2026: dados abertos do INSS, https://www.gov.br/inss/pt-br/acesso-a-informacao/dados-abertos/dados-abertos. O endereço direto do arquivo está em `baixar_inss.py`. Coleta em 20 de outubro de 2026.
+- IPCA mensal: série 433 do Sistema Gerenciador de Séries Temporais do Banco Central, https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json. Coleta em 20 de outubro de 2026.
 
 ## Limitações
 
 - Cada registro é um benefício emitido, e não uma pessoa distinta.
-- Os dados do INSS são de um único mês, então não mostram a evolução dos benefícios ao longo do tempo.
+- Os dados do INSS são de um único mês, então não mostram a evolução dos benefícios no tempo.
 - Medianas e quartis foram estimados por faixas de valores.
 - O IPCA é usado como aproximação. O índice oficial de reajuste dos benefícios acima do salário mínimo é o INPC, que não foi analisado.
