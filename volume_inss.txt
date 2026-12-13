@@ -1,0 +1,6 @@
+CSV: D.DLK.FRM.000.DADOSABERTOS.EMITIDOS_202607.CSV
+Tamanho do CSV: 7,8 GB
+ZIP: beneficios_emitidos_202607.zip
+Tamanho do ZIP: 952,8 MB
+Data de modificação do ZIP (data do download): 20/10/2026
+Registros (sem o cabeçalho): 42.303.692
