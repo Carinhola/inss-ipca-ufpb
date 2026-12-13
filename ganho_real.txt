@@ -1,0 +1,14 @@
+Indicadores calculados na etapa 3
+
+IPCA acumulado de jan/2025 a dez/2025: 4,2643849%
+Reajuste nominal do salário mínimo (1621 / 1518 - 1): 6,7852437%
+Ganho real do salário mínimo: 2,4177564%
+IPCA acumulado em 12 meses até jul/2026: 4,4430246%
+Créditos da amostra exatamente iguais a R$ 1.621,00: 41,7780047%
+
+Conferência com o relatório:
+- ipca_2025: calculado = 4,26% | relatório = 4,26% | ok
+- reajuste_nominal: calculado = 6,79% | relatório = 6,79% | ok
+- ganho_real: calculado = 2,42% | relatório = 2,42% | ok
+- ipca_12m_jul_2026: calculado = 4,44% | relatório = 4,44% | ok
+- pct_amostra_igual_sm: calculado = 41,78% | relatório = 41,78% | ok
