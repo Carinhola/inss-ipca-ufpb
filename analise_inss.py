@@ -7,7 +7,6 @@ Gera, na pasta "resultados":
   - indicadores_inss.csv  (mesmo formato de antes, agora com a mediana)
   - tabelas_inss.tex      (tabelas e contadores prontos para o relatório)
 
-Execute a partir da pasta do projeto, que contém a pasta "dados_originais".
 """
 
 import statistics
